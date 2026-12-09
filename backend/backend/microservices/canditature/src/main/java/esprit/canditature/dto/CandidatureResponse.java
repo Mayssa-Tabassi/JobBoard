@@ -1,4 +1,13 @@
+
 package esprit.canditature.dto;
 
-public class CandidatureResponse {
+import java.time.LocalDate;
+
+public record CandidatureResponse(
+        Long id,
+        String motivation,
+        LocalDate applicationDate,
+        Candidate candidate,
+        JobResponse job
+) {
 }

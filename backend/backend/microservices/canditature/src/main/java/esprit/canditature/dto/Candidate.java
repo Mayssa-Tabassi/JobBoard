@@ -1,4 +1,12 @@
+
 package esprit.canditature.dto;
 
-public class Candidate {
+/** JSON reçu de CANDIDAT : GET candidates/{id}. */
+public record Candidate(
+        Long id,
+        String firstname,
+        String lastname,
+        String email,
+        Address address
+) {
 }

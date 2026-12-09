@@ -1,3 +1,4 @@
+
 const express = require('express');
 const swaggerUi = require('swagger-ui-express');
 const openapiSpec = require('./config/swagger');
@@ -7,31 +8,29 @@ const app = express();
 
 app.use(express.json());
 
-// ---- Swagger documentation ----
-app.get('/v3/api-docs', (req, res) => res.json(openapiSpec));
-app.use('/swagger-ui', swaggerUi.serve, swaggerUi.setup(openapiSpec));
-
-// ---- Health endpoint ----
+// Health endpoint
 app.get('/health', (req, res) => {
-  res.status(200).json({
-    status: 'UP'
-  });
+  res.status(200).json({ status: 'UP' });
 });
 
-// ---- Info endpoint ----
+// Info endpoint
 app.get('/info', (req, res) => {
   const packageJson = require('../package.json');
 
-  res.json({
+  res.status(200).json({
     name: packageJson.name,
     version: packageJson.version
   });
 });
 
-// ---- API routes ----
+// Swagger documentation
+app.get('/v3/api-docs', (req, res) => res.json(openapiSpec));
+app.use('/swagger-ui', swaggerUi.serve, swaggerUi.setup(openapiSpec));
+
+// API routes
 app.use('/api/meetings', meetingRoutes);
 
-// ---- 404 for unknown routes ----
+// 404 for unknown routes
 app.use((req, res) => {
   res.status(404).json({
     status: 404,
@@ -40,8 +39,7 @@ app.use((req, res) => {
   });
 });
 
-// ---- Error handler ----
-// eslint-disable-next-line no-unused-vars
+// Error handler
 app.use((err, req, res, next) => {
   const status = err.status || 500;
   res.status(status).json({
