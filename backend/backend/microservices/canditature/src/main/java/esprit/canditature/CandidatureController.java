@@ -16,7 +16,7 @@ public class CandidatureController {
     }
 
     @GetMapping("/candidat/{id}")
-    public Candidate getCandidat(@PathVariable("id") int id) {
+    public Candidate getCandidat(@PathVariable("id") long id) {
         return candidatClient.findById(id);
     }
 }
